@@ -34,13 +34,13 @@ class WorkflowDialog extends ModalDialog.ModalDialog {
                 this._select(this._selected + (key === Clutter.KEY_Down ? 1 : -1));
                 return Clutter.EVENT_STOP;
             }
-            if (key === Clutter.KEY_Return || key === Clutter.KEY_KP_Enter) {
-                const row = this._rows[this._selected];
-                if (row && !row.running)
-                    this._activate(row.workflow);
-                return Clutter.EVENT_STOP;
-            }
             return Clutter.EVENT_PROPAGATE;
+        });
+        // GNOME 51 delivers Enter only as 'activate', not as 'key-press-event'.
+        this._search.clutter_text.connect('activate', () => {
+            const row = this._rows[this._selected];
+            if (row && !row.running)
+                this._activate(row.workflow);
         });
         this.setInitialKeyFocus(this._search.clutter_text);
 

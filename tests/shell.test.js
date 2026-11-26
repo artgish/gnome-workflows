@@ -4,6 +4,7 @@ import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Scripting from 'resource:///org/gnome/shell/ui/scripting.js';
 
@@ -115,9 +116,11 @@ export async function run() {
     assert(dialog._rows.length === 0, 'Empty list is not reflected');
     dialog.close();
 
+    // GNOME 51 can finish disabling after disableExtension() resolves.
     await Main.extensionManager.disableExtension(extension.uuid);
+    await waitFor(() => extension.runner === null, 'Extension did not disable');
     assert(!Main.panel.statusArea[extension.uuid], 'Indicator leaked after disable');
-    assert(extension.runner === null && extension.store === null, 'Runtime leaked after disable');
+    assert(extension.store === null && extension._indicator === null, 'Runtime leaked after disable');
     await Main.extensionManager.enableExtension(extension.uuid);
     await waitFor(() => extension.store !== null, 'Extension did not re-enable');
     await waitFor(() => extension.store.error === null, 'Configuration did not load after re-enable');
@@ -150,5 +153,5 @@ export async function run() {
     });
     assert(process.get_successful(), `Preferences failed: ${stderr}`);
     print(stdout.trim());
-    print('PASS: GNOME Shell 50 panel, dialog, search, selection, command launch, live reload, lifecycle');
+    print(`PASS: GNOME Shell ${Config.PACKAGE_VERSION} panel, dialog, search, selection, command launch, live reload, lifecycle`);
 }

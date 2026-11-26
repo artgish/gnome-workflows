@@ -1,13 +1,13 @@
 # gnome-workflows
 
-A GNOME Shell 50 extension that puts a workflow launcher in the top panel.
+A GNOME Shell 50 and 51 extension that puts a workflow launcher in the top panel.
 Click its gear icon or press **Super + Alt + W**, search your workflows, and
 click a result or press **Enter** to run it. Use **↑ / ↓** to select a result
 and **Esc** to close the dialog.
 
 ## Install
 
-Requires GNOME Shell 50, Bash, and the `gnome-extensions` command. No npm
+Requires GNOME Shell 50 or 51, Bash, and the `gnome-extensions` command. No npm
 dependencies or build tools are needed to run the extension.
 
 Installing from this project directory also requires Node.js to generate the
@@ -26,7 +26,7 @@ gnome-extensions enable gnome-workflows@artgish
 ```
 
 If updating an already loaded version, log out and back in to load the new
-JavaScript. GNOME 50 uses Wayland, so restarting Shell with Alt+F2 → `r` is
+JavaScript. GNOME 50 and later use Wayland, so restarting Shell with Alt+F2 → `r` is
 unavailable. See the [GNOME 50 porting guide](https://gjs.guide/extensions/upgrading/gnome-shell-50.html).
 
 To build a distributable ZIP:
@@ -144,7 +144,7 @@ npm run test:shell       # Isolated headless GNOME Shell integration test
 ```
 
 The first check requires Node.js; runtime tests require GJS. The Shell test also
-requires GNOME 50's `gnome-shell-test-tool` and `dbus-run-session`. It installs
+requires GNOME 50 or 51's `gnome-shell-test-tool` and `dbus-run-session`. It installs
 the ZIP in temporary XDG directories, exercises the panel and dialog, and checks
 search, command execution, live reload, and extension lifecycle. Its launcher
 screenshot is saved to `/tmp/gnome-workflows-launcher.png`.
